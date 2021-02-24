@@ -12,10 +12,10 @@ This project is being made with the help and guidance of the following resources
 * [How to Get Started with Docker](https://www.youtube.com/watch?t=1002&v=iqqDU2crIEQ) (For containerization with docker)
 * [gRPC](https://grpc.io/) (For other means of communication between microservices or to remote services)
 * Also several resources on the web to understand how payments work and what's already provided:
-** [Visa Payments Processing](https://developer.visa.com/capabilities/vpp)
-** [SIBS API MARKET](https://www.sibsapimarket.com/)
-** [Why Use Multiple Payment Gateways?](https://www.spreedly.com/blog/multiple-payment-gateways-advantages)
-** [Card Acquirer vs Payments Processor vs PSP: What is the Difference?](https://ecommpay.com/blog/card-acquirer-vs-processor/)
+> * [Visa Payments Processing](https://developer.visa.com/capabilities/vpp)
+> * [SIBS API MARKET](https://www.sibsapimarket.com/)
+> * [Why Use Multiple Payment Gateways?](https://www.spreedly.com/blog/multiple-payment-gateways-advantages)
+> * [Card Acquirer vs Payments Processor vs PSP: What is the Difference?](https://ecommpay.com/blog/card-acquirer-vs-processor/)
 
 # Technical Specification
 
