@@ -18,5 +18,7 @@ This project is being made with the help and guidance of the following resources
   * [Card Acquirer vs Payments Processor vs PSP: What is the Difference?](https://ecommpay.com/blog/card-acquirer-vs-processor/)
 
 # Technical Specification
+## Overall Architecture Diagram
+![Architecture Diagram](https://raw.githubusercontent.com/vascosoares/paymentgateway/master/paymentgateway.png)
 
 # Project Explanation
