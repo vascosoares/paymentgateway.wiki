@@ -21,4 +21,15 @@ This project is being made with the help and guidance of the following resources
 ## Overall Architecture Diagram
 ![Architecture Diagram](https://raw.githubusercontent.com/vascosoares/paymentgateway/master/paymentgateway.png)
 
+## PaymentGatewayApi project
+The Payment Gateway Api project acts as proxy for the exterior. It receives the incoming requests from marchants and validates the requests acting as a first guard of the backend service.
+It checks for authorization and authentication too see if the merchant is valid and also perform infrastructure validations so it's protected from harmful attacks.
+It shall not implement business relative validations.
+It assures that the message sent to backend is valid.
+Is uses some sort of queue to easily escalate the backend. In this case RabbitMq is used.
+
+## PaymentApi project
+The Payment Api project is the backend service that implements all the business logic.
+It should pick incoming messages from a queue.
+
 # Project Explanation
