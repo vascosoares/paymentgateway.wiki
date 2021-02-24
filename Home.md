@@ -22,7 +22,8 @@ This project is being made with the help and guidance of the following resources
 ![Architecture Diagram](https://raw.githubusercontent.com/vascosoares/paymentgateway/master/paymentgateway.png)
 
 ## PaymentGatewayApi project
-The Payment Gateway Api project acts as proxy for the exterior. It receives the incoming requests from marchants and validates the requests acting as a first guard of the backend service.
+The Payment Gateway Api project acts as proxy for the exterior.
+It receives the incoming requests from marchants and validates the requests acting as a first guard of the backend service.
 It checks for authorization and authentication too see if the merchant is valid and also perform infrastructure validations so it's protected from harmful attacks.
 It shall not implement business relative validations.
 It assures that the message sent to backend is valid.
