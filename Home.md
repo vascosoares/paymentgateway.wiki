@@ -24,7 +24,7 @@ All solutions for this prototype are automatically published to my docker hub re
 
 * docker-compose.yml file on the root of this github repository should download those images and make them run. [Docker client](https://www.docker.com/products/docker-desktop) should be installed in your machine.
 
-* paths should be changed in the docker-compose.yml for a local certificate in order to works.
+* paths should be changed in the docker-compose.yml for a local certificate location in order to https in kestrel server works.
 
 * Also included is a local docker-compose.Build.yml file that builds and launches local code. Paths should also be changed accordigly.
 
