@@ -19,6 +19,15 @@ This project is being made with the help and guidance of the following resources
 
 Although it may not be so obvious, a lot of time was spent on making kestrel working with https and docker. Some newbie mistakes like developing in a windows machine with linux containers and having several kinds of terminals open (guit bash, VS Power Tools, CMD Console, etc) making not so obvious where things were failing or what kind of nomenclature to use for paths in docker-compose files.
 
+## Docker Hub
+All solutions for this prototype are automatically published to my docker hub repository [https://hub.docker.com/u/vascosoares](https://hub.docker.com/u/vascosoares)
+
+* docker-compose.yml file on the root of this github repository should download those images and make them run. [Docker client](https://www.docker.com/products/docker-desktop) should be installed in your machine.
+
+* paths should be changed in the docker-compose.yml for a local certificate in order to works.
+
+* Also included is a local docker-compose.Build.yml file that builds and launches local code. Paths should also be changed accordigly.
+
 # Technical Specification
 ## Overall Architecture Diagram
 ![Architecture Diagram](https://raw.githubusercontent.com/vascosoares/paymentgateway/master/paymentgateway.png)
