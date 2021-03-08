@@ -17,6 +17,8 @@ This project is being made with the help and guidance of the following resources
   * [Why Use Multiple Payment Gateways?](https://www.spreedly.com/blog/multiple-payment-gateways-advantages)
   * [Card Acquirer vs Payments Processor vs PSP: What is the Difference?](https://ecommpay.com/blog/card-acquirer-vs-processor/)
 
+Although it may not be so obvious, a lot of time was spent on making kestrel working with https and docker. Some newbie mistakes like developing in a windows machine with linux containers and having several kinds of terminals open (guit bash, VS Power Tools, CMD Console, etc) making not so obvious where things were failing or what kind of nomenclature to use for paths in docker-compose files.
+
 # Technical Specification
 ## Overall Architecture Diagram
 ![Architecture Diagram](https://raw.githubusercontent.com/vascosoares/paymentgateway/master/paymentgateway.png)
