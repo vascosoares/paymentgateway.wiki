@@ -22,15 +22,21 @@ This project is being made with the help and guidance of the following resources
 ![Architecture Diagram](https://raw.githubusercontent.com/vascosoares/paymentgateway/master/paymentgateway.png)
 
 ## PaymentGatewayApi project
-The Payment Gateway Api project acts as proxy for the exterior.  
-It receives the incoming requests from marchants and validates the requests acting as a first guard of the backend service.  
-It checks for authorization and authentication too see if the merchant is valid and also perform infrastructure validations so it's protected from harmful attacks.
-It shall not implement business relative validations.  
-It assures that the message sent to backend is valid.  
-Is uses some sort of queue to easily escalate the backend. In this case RabbitMq is used.
+* The Payment Gateway Api project acts as proxy for the exterior.  
+* It receives the incoming requests from marchants and validates the requests acting as a first guard of the backend service.  
+* It checks for authorization and authentication too see if the merchant is valid and also perform infrastructure validations so it's protected from harmful attacks.
+* It shall not implement business relative validations although in this case is validating for a valid credit card number with the Luhn algorithm. This avoids to put invalid charge in the backend and in the queue.
+* It assures that the message sent to backend is valid.  
+* It shal use some sort of queue to easily escalate the backend. In this case RabbitMq is used.
 
 ## PaymentApi project
-The Payment Api project is the backend service that implements all the business logic.  
-It should pick incoming messages from a queue.  
+* The Payment Api project is the backend service that implements all the business logic.  
+* It should pick incoming messages from a queue.
+* (In this example prototype it also exposes a Rest access for testing purposes and for query DB)
+* These messages have minimum validation and are redirected for an external service that actually performs the payment.
+* Message picked up from the queue is redirected to an external service from the Acquiring Bank.
+* External Acquiring Bank service is simulated with a REST mock that simply replies with a new GUI for the payment struct and hides the first 12 numbers from the credit card with Xs.
+* When it gets a response from the external service, stores it a local database. It uses the GUID provided and generated from the payment gateway (the one that is sent back to merchant so it can be queried) along with the GUID received from the external Bank. By this way we have a mean to correlate the two operations. Currently prototype uses an in memory database that is always instantiated with the context (should be improved for a static one).
+* Ideally an Event should be published with the data stored in the local database so it can be gathered into a reading database (this is particularly useful if we have several instances of the backend picking up messages from the queue. In this case it's not implemented so, the payment gateway queries the service directly.   
 
-# Project Explanation
+# Projects Organization
