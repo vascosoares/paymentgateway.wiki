@@ -30,7 +30,8 @@ All solutions for this prototype are automatically published to my docker hub re
 
 ## Working with the running application
 
-* Depending on the docker-compose.yml configurations that one set for ports and image names the service can be tested from the swagger page availabel. Just go to https://localhost:44344/swagger/index.html (change the port accordingly the service you want to access). 
+* Depending on the docker-compose.yml configurations that one set for ports and image names the service can be tested from the swagger page availabel. Just go to https://localhost:44344/swagger/index.html (change the port accordingly the service you want to access).
+* You will need a valid credit card number. Use this: 3700884118986847 or look for a credit card numbers generator on the web.
 
 # Technical Specification
 ## Overall Architecture Diagram
