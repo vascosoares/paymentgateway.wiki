@@ -48,6 +48,22 @@ All solutions for this prototype are automatically published to my docker hub re
 * Message picked up from the queue is redirected to an external service from the Acquiring Bank.
 * External Acquiring Bank service is simulated with a REST mock that simply replies with a new GUI for the payment struct and hides the first 12 numbers from the credit card with Xs.
 * When it gets a response from the external service, stores it a local database. It uses the GUID provided and generated from the payment gateway (the one that is sent back to merchant so it can be queried) along with the GUID received from the external Bank. By this way we have a mean to correlate the two operations. Currently prototype uses an in memory database that is always instantiated with the context (should be improved for a static one).
-* Ideally an Event should be published with the data stored in the local database so it can be gathered into a reading database (this is particularly useful if we have several instances of the backend picking up messages from the queue. In this case it's not implemented so, the payment gateway queries the service directly.   
+* Ideally an Event should be published with the data stored in the local database so it can be gathered into a reading database (this is particularly useful if we have several instances of the backend picking up messages from the queue. In this case it's not implemented so, the payment gateway queries the service directly.
+
+## What is not done or could be improved
+
+### Logging
+* Logging is minimal and was used mostly for tracing messages.
+* It's using standard .NET to stdout which it seems to be a good practice.
+* It should be gathered from stdout and publish to a central location.
+* Size, frequency and other particularities of the system should be used to decide what should logged or gathered centrally (all, only errors, etc)
+
+### Authentication and Authorization
+* It was started with a registry in OAuth for clients to get a token to authenticate but is not yet implemented.
+* Authorization was not thought yet. Like preventing a merchant to have access to other merchants payments. In this case, payments should be stored with a merchant Id.
+
+### Data Storage
+* Currently is only using an in memory database that is instantiated every time a call is made. So, you only can query for hard code Ids like 9f35b48d-cb87-4783-bfdb-21e36012930a
+* At least, one persistent local database should be implemented or passing values for a static strucure.
 
 # Projects Organization
